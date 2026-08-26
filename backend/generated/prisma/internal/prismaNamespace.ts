@@ -778,6 +778,7 @@ export const TicketScalarFieldEnum = {
   assignedToId: 'assignedToId',
   firstResponseAt: 'firstResponseAt',
   slaDeadline: 'slaDeadline',
+  resolutionDeadline: 'resolutionDeadline',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

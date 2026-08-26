@@ -55,6 +55,7 @@ model Ticket {
 
   firstResponseAt DateTime?
   slaDeadline     DateTime?
+  resolutionDeadline DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -12,16 +12,60 @@ enum UserRole {
   AGENT
 }
 
+enum TicketPriority { LOW MEDIUM HIGH URGENT }
+enum TicketStatus { OPEN IN_PROGRESS RESOLVED CLOSED }
+enum SlaState { ON_TRACK AT_RISK BREACHED }
+
 input RegisterInput {
   name: String!
   email: String!
   password: String!
 }
 
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type Comment { id: ID! body: String! author: User! createdAt: String! }
+type Ticket {
+  id: ID!
+  title: String!
+  description: String!
+  priority: TicketPriority!
+  status: TicketStatus!
+  createdBy: User!
+  assignedTo: User
+  comments: [Comment!]!
+  firstResponseAt: String
+  slaDeadline: String
+  resolutionDeadline: String
+  firstResponseSlaState: SlaState
+  resolutionSlaState: SlaState
+  createdAt: String!
+  updatedAt: String!
+}
+input CreateTicketInput { title: String! description: String! priority: TicketPriority! }
+input TicketFilterInput { status: TicketStatus priority: TicketPriority assignedToId: ID createdById: ID }
+type PageInfo { hasNextPage: Boolean! endCursor: String }
+type TicketConnection { nodes: [Ticket!]! pageInfo: PageInfo! }
+
 type Mutation {
   register(input: RegisterInput!): User!
+  login(input: LoginInput!): AuthPayload!
+  createTicket(input: CreateTicketInput!): Ticket!
+  changeTicketStatus(ticketId: ID!, status: TicketStatus!): Ticket!
+  assignTicket(ticketId: ID!, agentId: ID!): Ticket!
+  addComment(ticketId: ID!, body: String!): Ticket!
 }
 
 type Query {
   health: String!
+  ticket(id: ID!): Ticket!
+  tickets(filter: TicketFilterInput, first: Int = 20, after: String): TicketConnection!
 }
