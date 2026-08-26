@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { resolvers } from "./graphql/resolvers";
+import { createContext } from "./graphql/context";
 import { checkDatabaseConnection } from "./db/health";
 import { prisma } from "./db/prisma";
 
@@ -16,6 +17,7 @@ const yoga = createYoga({
     typeDefs,
     resolvers,
   }),
+  context: ({ request }) => createContext(request),
 });
 
 const server = Bun.serve({
