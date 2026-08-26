@@ -8,4 +8,8 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/User.ts'
+export type * from './models/Ticket.ts'
+export type * from './models/Comment.ts'
+export type * from './models/SlaPolicy.ts'
 export type * from './commonInputTypes.ts'

@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { resolvers } from "./graphql/resolvers";
+import { checkDatabaseConnection } from "./db/health";
+import { prisma } from "./db/prisma";
 
 const PORT = 4000;
 
@@ -21,4 +23,13 @@ const server = Bun.serve({
   fetch: yoga,
 });
 
-console.log(`GraphQL server running at http://localhost:${server.port}/graphql`);
+try {
+  await checkDatabaseConnection();
+  console.log("Database connection successful");
+  console.log(`GraphQL server running at http://localhost:${server.port}/graphql`);
+} catch (error: unknown) {
+  console.error("Database connection failed:", error);
+  server.stop();
+  await prisma.$disconnect();
+  process.exit(1);
+}
