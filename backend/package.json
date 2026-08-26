@@ -16,6 +16,8 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@prisma/client": "^7.10.0"
+    "@prisma/client": "^7.10.0",
+    "graphql": "^17.0.2",
+    "graphql-yoga": "^5.22.0"
   }
 }
