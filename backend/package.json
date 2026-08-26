@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "bun --watch src/server.ts",
     "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
     "postinstall": "prisma skills sync || exit 0"
   },
   "private": true,

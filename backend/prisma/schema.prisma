@@ -53,8 +53,8 @@ model Ticket {
   createdById  String
   assignedToId String?
 
-  firstResponseAt DateTime?
-  slaDeadline     DateTime?
+  firstResponseAt    DateTime?
+  slaDeadline        DateTime?
   resolutionDeadline DateTime?
 
   createdAt DateTime @default(now())
